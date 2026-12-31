@@ -3,7 +3,7 @@ import argparse
 from itertools import groupby
 import json
 from pathlib import Path
-from asm_header import ASM_HEADER
+from asm_header import write_include
 import re
 
 CATEGORIES = ("reference", "dos", "commands", "basic", "kernal", "info")
@@ -215,4 +215,4 @@ if __name__ == "__main__":
     parser.add_argument("catalog", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    args.output.write_text(ASM_HEADER + compile_catalog(json.loads(args.catalog.read_text(encoding="utf-8"))))
+    write_include(args.output, compile_catalog(json.loads(args.catalog.read_text(encoding="utf-8"))))

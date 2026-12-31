@@ -1,7 +1,7 @@
 """Calculate tables from the published VERA rate and equal temperament."""
 import math
 from pathlib import Path
-from asm_header import ASM_HEADER
+from asm_header import write_include
 
 psg_scale = 2**17 / 48828.125
 key = (0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14)
@@ -33,4 +33,4 @@ phase = [math.ceil(440*psg_scale*2**((n-69)/12)) for n in range(129)]
 out += lines('sound_kc_midi',kc,'byte',2)
 out += lines('sound_phase_lo',[n&255 for n in phase],'byte',2)
 out += lines('sound_phase_hi',[n>>8 for n in phase],'byte',2)
-Path('asm/sound-tables.inc').write_text(ASM_HEADER + '\n'.join(out) + '\n')
+write_include(Path('asm/sound-tables.inc'), '\n'.join(out) + '\n')

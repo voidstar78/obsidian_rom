@@ -1,6 +1,6 @@
 """Build indexed spelling tables from the existing SAVE vocabulary."""
 from pathlib import Path
-from asm_header import ASM_HEADER
+from asm_header import write_include
 import re
 
 words = {}
@@ -64,4 +64,4 @@ for label, codes in (
         refs = [str(keys.index(words[code]) + 1) if words.get(code) in handlers else "0"
                 for code in codes[group:group + 8]]
         rows.append("    .byte " + ",".join(refs))
-Path("asm/resident-tokens.inc").write_text(ASM_HEADER + "\n".join(rows) + "\n")
+write_include(Path("asm/resident-tokens.inc"), "\n".join(rows) + "\n")

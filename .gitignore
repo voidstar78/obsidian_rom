@@ -1,0 +1,28 @@
+# Local builds and emulator state
+/build/
+/NVRAM.BIN
+/sd-work.img
+/.sd-work.*
+/sd-card-min.img
+__pycache__/
+*.pyc
+
+# In-place Bash build (keep the packaged ROM.BIN)
+/boot.o
+/boot.lst
+/boot.map
+/boot.labels
+/boot.linked.bin
+/boot.bin
+/boot-with-tools.bin
+/fonts.bin
+/native-fonts.bin
+/token-bank.bin
+/SHA256SUMS
+
+# Generated assembly includes
+/asm/help-content.inc
+/asm/log-exp-coefficients.inc
+/asm/resident-tokens.inc
+/asm/sound-tables.inc
+/asm/trig-coefficients.inc

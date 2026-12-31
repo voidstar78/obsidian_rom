@@ -2,7 +2,41 @@
 
 ## Building the ROM
 
-Run `build-win.bat` on Windows or `bash build.sh` on Linux from the project root. Both builds use [pack.py](scripts/pack.py) to append X16-Edit in banks 13 and 14 and BASLOAD in bank 15. The packer verifies third_party/SHA256SUMS and copies only the listed BASLOAD, X16-Edit and LZSA inputs into an empty build directory. It builds a host LZSA executable, compresses the two X16-Edit help texts and builds both ROM targets from assembly using the supplied Makefiles. It verifies output lengths and hashes before publishing the new packed image. No emulator, ROM archive, precompiled add-on, customrom.bin or extracted ROM payload is used. Historical extraction files in older workspaces are unnecessary.
+Run a full build from the repository root.
+
+| Platform | Build | Build and compare with packaged ROM.BIN |
+| --- | --- | --- |
+| Windows | `build-win.bat` | `build-win.bat -Verify` |
+| PowerShell | `.\build-win.ps1` | `.\build-win.ps1 -Verify` |
+| Linux | `bash build.sh` | `bash build.sh --verify` |
+
+The comparison exits with a nonzero status if the packaged ROM is missing or
+differs from the rebuild. Use `bash build.sh --core-only` for banks 0 through 12.
+
+### Toolchain
+
+Use Python 3.10–3.12 with Pillow 10.2.0 and fontTools 4.59.0, the cc65 tools
+(ca65, ld65 and cl65), GNU Make, GCC and Bash. The Windows build was tested
+with Python 3.12.10, cc65 V2.19 (4ed31ce), GNU Make 4.4.1 and GCC 15.2.0.
+
+On Windows, install MSYS2 with make and UCRT64 GCC. Set `MSYS2_ROOT` if it
+is outside `C:\msys64`. The launcher looks for cc65 in `CC65_BIN`, then on
+`PATH`, then in the existing `../../c_code/cc65-snapshot-win32/bin` layout.
+Set `CC65_BIN` to the directory containing the executables. The first run
+uses pip to cache the two pinned font dependencies under LocalAppData unless
+already cached. On Linux install those packages in your Python environment.
+
+### Build outputs
+
+The build regenerates five assembly includes with LF endings. The Windows
+wrapper builds in a temporary directory and retains the generated includes in
+`build/asm/`. Bash generates them in `asm/`. Git ignores both sets of outputs.
+
+[make-rom.py](scripts/make-rom.py) arranges the linked banks.
+[verify-rom.py](scripts/verify-rom.py) checks the core jump tables, vectors,
+token data and version before [pack.py](scripts/pack.py) adds X16-Edit in
+banks 13 and 14 and BASLOAD in bank 15. The packer checks the third-party
+inputs and the assembled add-on digests. No stock ROM or emulator is required.
 
 Windows writes the full image to `build/boot-with-tools.bin`. The Bash build writes `boot-with-tools.bin` in the project root. Both preserve `ROM.BIN`. Include [LICENSE.TXT](LICENSE.TXT) and [THIRD-PARTY-NOTICES.TXT](THIRD-PARTY-NOTICES.TXT) with the ROM.
 
@@ -46,10 +80,13 @@ The exact Git commits and URLs are recorded in [SOURCE.TXT](third_party/SOURCE.T
 
 ## Checks and updates
 
-The third_party/SHA256SUMS manifest covers only third-party files. Its paths are relative to the project root. Editing third_party/SOURCE.TXT alone requires no checksum update. Both full and core-only builds verify the BESCII font and license before generation, then check fonts.bin against its expected SHA-256 digest. The generated build manifest records scripts/make-fonts.py alongside the other project scripts. Run these commands from the project root. The last command checks the outputs of an in-place Bash build.
+The third_party/SHA256SUMS manifest covers only third-party files. Its paths are relative to the project root. Editing third_party/SOURCE.TXT alone requires no checksum update. Both full and core-only builds verify the BESCII font and license before generation, then check fonts.bin against its expected SHA-256 digest. The generated build manifest records scripts/make-fonts.py alongside the other project scripts. Run these commands from the project root. Use the output check for your build platform in Bash or MSYS2.
 
 ```bash
 sha256sum --quiet -c third_party/SHA256SUMS
+# Windows build
+sha256sum --quiet -c build/SHA256SUMS
+# In-place Bash build
 sha256sum --quiet -c SHA256SUMS
 ```
 

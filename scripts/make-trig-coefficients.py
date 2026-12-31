@@ -3,7 +3,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 from math import factorial
 from pathlib import Path
-from asm_header import ASM_HEADER
+from asm_header import write_include
 
 with localcontext() as ctx:
     ctx.prec = 85
@@ -40,7 +40,7 @@ lines += [entry(Fraction((-1)**n, factorial(2*n))) for n in range(6, -1, -1)]
 lines += ['trig_atan_coefficients:']
 lines += [entry(Fraction((-1)**n, 2*n+1)) for n in range(12, -1, -1)]
 lines += ["trig_coefficients_end:"]
-Path(__file__).resolve().parents[1].joinpath('asm', 'trig-coefficients.inc').write_text(ASM_HEADER + '\n'.join(lines) + '\n')
+write_include(Path(__file__).resolve().parents[1].joinpath('asm', 'trig-coefficients.inc'), '\n'.join(lines) + '\n')
 
 with localcontext() as ctx:
     ctx.prec = 85
@@ -53,4 +53,4 @@ lines += [entry(Fraction(2, 2*n + 1)) for n in range(6, -1, -1)]
 lines += ['exp_coefficients:']
 lines += [entry(Fraction(1, factorial(n))) for n in range(10, -1, -1)]
 lines += ['log_exp_coefficients_end:']
-Path(__file__).resolve().parents[1].joinpath('asm', 'log-exp-coefficients.inc').write_text(ASM_HEADER + '\n'.join(lines) + '\n')
+write_include(Path(__file__).resolve().parents[1].joinpath('asm', 'log-exp-coefficients.inc'), '\n'.join(lines) + '\n')
