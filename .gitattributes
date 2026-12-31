@@ -1,0 +1,2 @@
+# Keep ROM build inputs and checksummed snapshots byte-for-byte identical on checkout.
+* -text

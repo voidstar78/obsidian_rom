@@ -1,0 +1,51 @@
+Obsidian ROM third-party sources
+================================
+
+These directories contain selected files from the commits listed below.
+Use the commit links to reproduce the snapshots. The default branches shown
+on GitHub can move. The original checkout branches were not recorded.
+
+basload-rom/  -  BASLOAD 0.2.1
+BASIC loader with the post-release signature fix
+Repository      https://github.com/stefan-b-jakobsson/basload-rom.git
+Default branch  master
+Commit          62135ce46d459fd027dabbc5dd51b1efa079d61c
+Snapshot        https://github.com/stefan-b-jakobsson/basload-rom/tree/62135ce46d459fd027dabbc5dd51b1efa079d61c
+License files   LICENSE
+
+x16-edit/  -  X16-Edit 0.8.3
+ROM text editor
+Repository      https://github.com/stefan-b-jakobsson/x16-edit.git
+Default branch  master
+Commit          a68aa8aadafc5e69d45b3dc7dfe4b2c9578972de
+Snapshot        https://github.com/stefan-b-jakobsson/x16-edit/tree/a68aa8aadafc5e69d45b3dc7dfe4b2c9578972de
+License files   license
+
+lzsa/  -  LZSA 1.4.1
+Host compression tool used during the build
+Repository      https://github.com/emmanuel-marty/lzsa.git
+Default branch  master
+Release tag     1.4.1
+Commit          15ee2dfe118eeb8f7683ca44f64821c3a61ca1e5
+Snapshot        https://github.com/emmanuel-marty/lzsa/tree/15ee2dfe118eeb8f7683ca44f64821c3a61ca1e5
+License files   LICENSE, LICENSE.zlib.md, LICENSE.cc0.md, src/libdivsufsort/LICENSE
+
+bescii/  -  BESCII Mono
+Font input for scripts/make-fonts.py
+Repository      https://github.com/damianvila/font-bescii.git
+Default branch  main
+Commit          a230fe2d3e4e0dd61c999b5b4bb8cf79dd9edc54
+Snapshot        https://github.com/damianvila/font-bescii/tree/a230fe2d3e4e0dd61c999b5b4bb8cf79dd9edc54
+License files   CC0.txt
+
+License paths are relative to each component directory. See also
+../THIRD-PARTY-NOTICES.TXT for attribution and distribution terms.
+
+Check the third-party snapshots from the project root using Bash.
+
+    sha256sum -c third_party/SHA256SUMS
+
+All paths in third_party/SHA256SUMS are relative to the project root.
+The manifest covers only third-party files. When a snapshot changes, update
+this document and refresh the affected checksums. Documentation edits alone
+do not require new checksums.

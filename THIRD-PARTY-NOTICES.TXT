@@ -1,0 +1,219 @@
+Obsidian ROM / Sanctum BASIC
+Third-party notices
+===================
+
+LICENSE.TXT applies to original project contributions. Third-party material
+retains its own notices and terms. Keep this file with ROM distributions.
+
+ROM components and references
+=============================
+
+X16-Edit | BSD-2-Clause
+-----------------------
+https://github.com/stefan-b-jakobsson/x16-edit
+Revision a68aa8aadafc5e69d45b3dc7dfe4b2c9578972de
+Source in third_party/x16-edit. Built into ROM banks 13 and 14.
+Individual source files additionally carry this notice:
+Copyright 2022-2024, Stefan Jakobsson
+
+Copyright 2022-2023, Stefan Jakobsson
+
+Redistribution and use in source and binary forms, with or without modification, 
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this 
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, 
+   this list of conditions and the following disclaimer in the documentation 
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” 
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE 
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE 
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL 
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR 
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE 
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+BASLOAD | BSD-2-Clause
+----------------------
+https://github.com/stefan-b-jakobsson/basload-rom
+Revision 62135ce46d459fd027dabbc5dd51b1efa079d61c
+Source in third_party/basload-rom. Built into ROM bank 15.
+
+BSD 2-Clause License
+
+Copyright (c) 2021-2023, Stefan Jakobsson
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Microsoft BASIC for 6502 | MIT
+------------------------------
+https://github.com/microsoft/BASIC-M6502
+Reference for packed numbers, normalization, rounding and decimal
+conversion. See asm/math-mbf.s and asm/math-decimal.s.
+
+MIT License 
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+Commander X16 R49 drivers | BSD-2-Clause
+----------------------------------------
+https://github.com/X16Community/x16-rom/tree/r49/kernal/drivers/x16
+The R49 memory.s and screen.s drivers contain sequences also present in
+the X16-Edit bank helper and VERA setup routines. This precautionary
+credit covers the matching sequences. It does not establish authorship
+of the surrounding Obsidian files or the FAT32 implementation.
+
+(C)2019 Michael Steil, License: 2-clause BSD
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+BESCII Mono | CC0-1.0
+---------------------
+https://github.com/damianvila/font-bescii
+Revision a230fe2d3e4e0dd61c999b5b4bb8cf79dd9edc54
+Font input for the generated ROM character sets. See third_party/bescii/CC0.txt.
+
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Format and compatibility references
+-----------------------------------
+These credits identify the relevant specifications and comparison sources.
+They do not assign authorship of Obsidian assembly files.
+
+LZSA2. The build uses Emmanuel Marty's LZSA tool to compress X16-Edit
+help. The ROM decoder in asm/lzsa2.s implements the raw LZSA2 format.
+The separate R49 decoder credits Emmanuel Marty, Peter Ferrie and
+Michael Steil, with a VRAM fix by Erik Pojar, under BSD-3-Clause.
+https://github.com/emmanuel-marty/lzsa
+https://github.com/X16Community/x16-rom/blob/r49/kernal/lzsa.s
+
+CRC. The memory_crc routine in asm/basic-memory.s uses a bit-at-a-time
+CRC-16/IBM-3740 calculation. The R49 routine in kernal/memory.s uses
+a different update method and cites the 6502.org implementation below.
+http://www.6502.org/source/integers/crc-more.html
+
+FAT32. The R49 comparison implementation credits Frank van den Hoef
+and Michael Steil (2020). 
+https://github.com/X16Community/x16-rom/blob/r49/fat32/fat32.s
+
+Build tools distributed with the source
+=======================================
+
+LZSA 1.4.1 | Zlib and CC0-1.0
+-----------------------------
+https://github.com/emmanuel-marty/lzsa
+Revision 15ee2dfe118eeb8f7683ca44f64821c3a61ca1e5
+Compresses editor help during the build. The host tool is not linked
+into the ROM. The matchfinder.c exception is covered by CC0-1.0.
+See third_party/lzsa/LICENSE.cc0.md.
+
+Copyright (c) 2019 Emmanuel Marty
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1.  The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+2.  Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+3.  This notice may not be removed or altered from any source distribution.
+
+libdivsufsort | MIT
+-------------------
+Bundled with LZSA in third_party/lzsa/src/libdivsufsort.
+Individual source files additionally carry this notice:
+Copyright (c) 2003-2008 Yuta Mori All Rights Reserved.
+
+The MIT License (MIT)
+
+Copyright (c) 2003 Yuta Mori All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
